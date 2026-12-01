@@ -8,7 +8,7 @@ abstract,circuit Dice 0.665 on BUSI,0.665,rounds to 0.665,True
 "abstract, contributions","no prespecified contrast favored the circuit over a trainable control externally, at 2 or 8 qubits or with less data","external H1 0, H3 vs Cl 0, H4 0",all zero,True
 abstract,equal factor: circuit exceeded Tr on BrEaST by 0.036,"0.0363, Holm 0.0056",rounds to 0.036 and Holm < 0.05,True
 abstract,reselected factors: no contrast significant,min Holm p 0.089,all >= 0.05,True
-"abstract, conclusion","Fourier features reproduced 8-qubit circuits, mean R2 0.999",0.9985,rounds to 0.999,True
+"abstract, conclusion",Fourier features reproduced 8-qubit circuits: mean R2 at least 0.998; 0.999 for Q8 and 0.998 for Qp8,"0.9985, 0.9984","both round to >= 0.998; Q8 to 0.999, Qp8 to 0.998",True
 "abstract, conclusion",all slot models marked a lesion on about three quarters of normal images,0.761 to 0.774,between 0.70 and 0.80,True
 conclusion,circuit without entangling gates barely trained,relative change 0.0019,< 0.01,True
 conclusion,with equal factors the effect of the entangling gates was inconclusive,inconclusive,inconclusive,True
