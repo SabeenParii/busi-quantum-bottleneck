@@ -35,7 +35,7 @@ fav = lambda d: ((d.p_holm < 0.05) & (d['diff'] > 0)).sum()
 claim('abstract, contributions', 'no prespecified contrast favored the circuit over a trainable control externally, at 2 or 8 qubits or with less data',
       f'external H1 {fav(ext_f)}, H3 vs Cl {fav(f3)}, H4 {fav(f4)}', 'all zero', fav(ext_f) + fav(f3) + fav(f4) == 0)
 eqk = E[(E.dataset == 'breast') & (E.contrast == 'q4 - tr4_k100')].iloc[0]
-claim('abstract', 'equal factor: circuit exceeded Tr on BrEaST by 0.036', f'{eqk["diff"]:.4f}, Holm {eqk.p_holm:.4f}', 'rounds to 0.036 and Holm < 0.05',
+claim('results', 'equal factor: circuit exceeded Tr on BrEaST by 0.036', f'{eqk["diff"]:.4f}, Holm {eqk.p_holm:.4f}', 'rounds to 0.036 and Holm < 0.05',
       round(eqk['diff'], 3) == 0.036 and eqk.p_holm < 0.05)
 ff = F[F.family == 'F1f']
 claim('abstract', 'reselected factors: no contrast significant', f'min Holm p {ff.p_holm.min():.3f}', 'all >= 0.05', (ff.p_holm >= 0.05).all())
@@ -48,6 +48,11 @@ qp = S[(S.plan == 'A') & (S.model == 'qp4')].change_block.mean()
 claim('conclusion', 'circuit without entangling gates barely trained', f'relative change {qp:.4f}', '< 0.01', qp < 0.01)
 eq_qp = E[(E.dataset == 'busi') & (E.contrast == 'q4 - qp4_k100')].iloc[0]
 claim('conclusion', 'with equal factors the effect of the entangling gates was inconclusive', eq_qp.verdict, 'inconclusive', eq_qp.verdict == 'inconclusive')
+z = E[(E.dataset == 'busi') & (E.contrast == 'z4 - q4')].iloc[0]
+claim('abstract, discussion', 'removing the whole code cost about 0.05 Dice internally', f'{z["diff"]:.4f}, Holm {z.p_holm:.4f}', 'Z4 - Q4 on BUSI between -0.055 and -0.045, significant', -0.055 < z['diff'] < -0.045 and z.p_holm < 0.05)
+G = F[(F.family == 'PC2') & F.contrast.str.contains('m')]
+lower = ((G.p_holm < 0.05) & (G['diff'] > 0)).sum()
+claim('abstract, discussion, conclusion', 'removing three quarters of the code went undetected (no graded slot significantly below Id4)', f'{lower} of {len(G)}', 'zero', lower == 0)
 T = pd.DataFrame(rows)
 T.to_csv(R + 'rev7/claim_table.csv', index=False)
 pd.set_option('display.width', 250, 'display.max_colwidth', 90)
