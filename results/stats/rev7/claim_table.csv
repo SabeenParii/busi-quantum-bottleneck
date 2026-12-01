@@ -1,0 +1,14 @@
+where,claim,value,criterion,holds
+"abstract, contributions",750 main runs,750,= 750,True
+"abstract, contributions",500 runs tested externally,500,= 500,True
+abstract,circuit Dice 0.665 on BUSI,0.665,rounds to 0.665,True
+"abstract, conclusion",differed from four trainable controls by at most 0.011,0.0114,max |diff| rounds to <= 0.011,True
+"abstract, conclusion",no H1 difference significant after Holm,min Holm p 0.375,all >= 0.05,True
+"abstract, conclusion",equivalence within 0.02 for three controls only without adjustment,3 unadjusted; adjusted equivalent 0,3 unadjusted,True
+"abstract, contributions","no prespecified contrast favored the circuit over a trainable control externally, at 2 or 8 qubits or with less data","external H1 0, H3 vs Cl 0, H4 0",all zero,True
+abstract,equal factor: circuit exceeded Tr on BrEaST by 0.036,"0.0363, Holm 0.0056",rounds to 0.036 and Holm < 0.05,True
+abstract,reselected factors: no contrast significant,min Holm p 0.089,all >= 0.05,True
+"abstract, conclusion","Fourier features reproduced 8-qubit circuits, mean R2 0.999",0.9985,rounds to 0.999,True
+"abstract, conclusion",all slot models marked a lesion on about three quarters of normal images,0.761 to 0.774,between 0.70 and 0.80,True
+conclusion,circuit without entangling gates barely trained,relative change 0.0019,< 0.01,True
+conclusion,with equal factors the effect of the entangling gates was inconclusive,inconclusive,inconclusive,True

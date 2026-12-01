@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 MODELS = ("q4", "qp4", "tr4", "cl4", "id4", "full", "unet")
-LAB = {"q4": r"Q$_4$", "qp4": r"Qp$_4$", "tr4": r"Tr$_4$", "cl4": r"Cl$_4$", "id4": r"Id$_4$", "full": "Full", "unet": "U-Net"}
+LAB = {"q4": r"Q$_4$", "qp4": r"Qp$_4$", "tr4": r"Tr$_4$", "cl4": r"Cl$_4$", "id4": r"Id$_4$", "full": "No-slot", "unet": "U-Net"}
 ROWS = (("busi", "BUSI"), ("busbra", "BUS-BRA"), ("breast", "BrEaST"), ("normal", "BUSI normal"))
 REF, PRED = "#ffd400", "#00b4ff"
 

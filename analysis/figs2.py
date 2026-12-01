@@ -12,7 +12,7 @@ plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 9, 'axes.titlesi
                      'axes.spines.top': False, 'axes.spines.right': False, 'axes.linewidth': 0.7})
 C = pd.read_csv(R + 'contrasts.csv'); L = pd.read_csv(R + 'model_levels.csv')
 DS = [('busi', 'BUSI'), ('busbra', 'BUS-BRA'), ('breast', 'BrEaST')]
-NAME = {'q4': 'Q$_4$', 'qp4': 'Qp$_4$', 's4': 'S$_4$', 'tr4': 'Tr$_4$', 'cl4': 'Cl$_4$', 'id4': 'Id$_4$', 'full': 'Full', 'unet': 'U-Net'}
+NAME = {'q4': 'Q$_4$', 'qp4': 'Qp$_4$', 's4': 'S$_4$', 'tr4': 'Tr$_4$', 'cl4': 'Cl$_4$', 'id4': 'Id$_4$', 'full': 'No-slot', 'unet': 'U-Net'}
 lab = lambda c: ' vs '.join(NAME[x.strip()] for x in c.split('-'))
 BLUE, ORANGE = '#1f4e79', '#b4541f'
 
@@ -37,7 +37,7 @@ for k, (ax, (ds, title)) in enumerate(zip(axs, DS)):
     ax.set_xlim(-0.16, 0.22); ax.set_xticks([-0.1, 0, 0.1, 0.2]); ax.axhline(3.5, color='#999', lw=0.6, ls=':')
 axs[0].set_yticks(range(len(rows))); axs[0].set_yticklabels([lab(c) for _, c in rows][::-1])
 from matplotlib.lines import Line2D
-fig.legend(handles=[Line2D([], [], color=BLUE, marker='o', lw=1.4, label='F1, entanglement and function class'), Line2D([], [], color=ORANGE, marker='o', lw=1.4, label='F2, efficiency')], loc='lower center', ncol=2, frameon=False, bbox_to_anchor=(0.55, -0.01))
+fig.legend(handles=[Line2D([], [], color=BLUE, marker='o', lw=1.4, label='H1, entanglement and function class'), Line2D([], [], color=ORANGE, marker='o', lw=1.4, label='H2, efficiency')], loc='lower center', ncol=2, frameon=False, bbox_to_anchor=(0.55, -0.01))
 fig.tight_layout(w_pad=0.6, rect=(0, 0.07, 1, 1)); save(fig, 'fig_contrasts')
 
 # ---------------------------------------------------------------- seeds (heatmap, vector)

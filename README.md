@@ -35,6 +35,8 @@ python analysis/equal_k.py results/data results/k100 results/stats/equal_k_contr
 python analysis/rev2.py results/data results/k100 results/rev2 results/stats/rev2            # Table S21
 python analysis/rev3_existing.py results/data results/rev2 results/stats/rev3              # Tables S19, S22 and the 500-pixel column of S15
 python analysis/min_epochs.py results/data results/original23 results/stats/min30   # Supplementary Table S12
+python analysis/rev7_posthoc.py results/stats results/stats/rev7                 # Supplementary Tables S26 (reselection runs) and S27 (design effect)
+python analysis/claim_check_p3.py                                                  # claim table of the abstract and conclusion
 RESULTS=results/stats/ DECISION=results/data/plan_decision.json OUT=out python analysis/tabs2.py
 RESULTS=results/stats/ OUT=out python analysis/figs2.py
 ```
@@ -53,7 +55,11 @@ RESULTS=results/stats/ OUT=out python analysis/figs2.py
 | Supplementary Table S12 (reported F3 against the original 23 runs) | `results/stats/min30/`, `results/original23/`, `analysis/min_epochs.py` |
 | Normal images, costs, classes, sensitivity analysis | `normals_fp.csv`, `costs.csv`, `by_class_planA.csv`, `contrasts_no_annotated.csv` in `results/stats/` |
 
+| Supplementary Tables S26 and S27, claim table | `results/stats/rev7/`, `analysis/rev7_posthoc.py`, `analysis/claim_check_p3.py` |
+
 Running `src/analysis.py` on `results/data` reproduces every file in `results/stats/` exactly.
+
+Names: the code and the protocol call the families of contrasts F1 to F4 and the network without the slot `full`; the manuscript calls them H1 to H4 and No-slot. `results/stats/rev7/reselection_runs.csv` holds the validation losses of the 90 reselection runs of notebook 08.
 
 ## Environment
 

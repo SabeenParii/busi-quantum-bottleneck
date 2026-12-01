@@ -1,0 +1,55 @@
+"""Claim table of the manuscript: every numerical claim of the abstract, contributions and conclusion with its number and the
+criterion it must meet. Writes results/stats/rev7/claim_table.csv and stops if a claim does not hold.
+Usage: python analysis/claim_check_p3.py"""
+import pandas as pd
+
+R = 'results/stats/'
+C = pd.read_csv(R + 'contrasts.csv'); L = pd.read_csv(R + 'model_levels.csv')
+E = pd.read_csv(R + 'rev2/rev2_contrasts.csv'); F = pd.read_csv(R + 'rev3/rev3_new_contrasts.csv')
+S = pd.read_csv('results/data/summaries.csv'); N = pd.read_csv(R + 'normals_fp.csv')
+rows = []
+
+
+def claim(where, text, value, crit, ok):
+    rows.append(dict(where=where, claim=text, value=value, criterion=crit, holds=bool(ok)))
+
+
+lv = lambda ds, m: L[(L.dataset == ds) & (L.plan == 'A') & (L.model == m)].dice.iloc[0]
+n_main = len(S[S.plan.isin(['A', 'B', 'C'])])
+claim('abstract, contributions', '750 main runs', n_main, '= 750', n_main == 750)
+ext = S[S.plan.isin(['A', 'C'])].busbra_dice.notna().sum()
+claim('abstract, contributions', '500 runs tested externally', ext, '= 500', ext == 500)
+claim('abstract', 'circuit Dice 0.665 on BUSI', round(lv('busi', 'q4'), 4), 'rounds to 0.665', round(lv('busi', 'q4'), 3) == 0.665)
+f1 = C[(C.family == 'F1') & (C.dataset == 'busi')]
+claim('abstract, conclusion', 'differed from four trainable controls by at most 0.011', f'{f1["diff"].abs().max():.4f}', 'max |diff| rounds to <= 0.011', round(f1['diff'].abs().max(), 3) <= 0.011)
+claim('abstract, conclusion', 'no H1 difference significant after Holm', f'min Holm p {f1.p_holm.min():.3f}', 'all >= 0.05', (f1.p_holm >= 0.05).all())
+eq = ((f1.ci90_lo > -0.02) & (f1.ci90_hi < 0.02)).sum()
+adj = pd.read_csv(R + 'post_hoc/f1_adjusted_equivalence.csv')
+adj = adj[adj.dataset == 'busi']
+claim('abstract, conclusion', 'equivalence within 0.02 for three controls only without adjustment', f'{eq} unadjusted; adjusted equivalent {int(adj.filter(like="equiv_adj").any(axis=1).sum()) if adj.filter(like="equiv_adj").shape[1] else "n/a"}',
+      '3 unadjusted', eq == 3)
+ext_f = C[C.dataset.isin(['busbra', 'breast']) & C.family.str.startswith('F1')]
+f3 = C[C.family.str.startswith('F3') & C.contrast.str.contains('cl4')]
+f4 = C[C.family == 'F4']
+fav = lambda d: ((d.p_holm < 0.05) & (d['diff'] > 0)).sum()
+claim('abstract, contributions', 'no prespecified contrast favored the circuit over a trainable control externally, at 2 or 8 qubits or with less data',
+      f'external H1 {fav(ext_f)}, H3 vs Cl {fav(f3)}, H4 {fav(f4)}', 'all zero', fav(ext_f) + fav(f3) + fav(f4) == 0)
+eqk = E[(E.dataset == 'breast') & (E.contrast == 'q4 - tr4_k100')].iloc[0]
+claim('abstract', 'equal factor: circuit exceeded Tr on BrEaST by 0.036', f'{eqk["diff"]:.4f}, Holm {eqk.p_holm:.4f}', 'rounds to 0.036 and Holm < 0.05',
+      round(eqk['diff'], 3) == 0.036 and eqk.p_holm < 0.05)
+ff = F[F.family == 'F1f']
+claim('abstract', 'reselected factors: no contrast significant', f'min Holm p {ff.p_holm.min():.3f}', 'all >= 0.05', (ff.p_holm >= 0.05).all())
+r2 = S[S.model == 'q8'].surrogate_r2
+claim('abstract, conclusion', 'Fourier features reproduced 8-qubit circuits, mean R2 0.999', f'{r2.mean():.4f}', 'rounds to 0.999', round(r2.mean(), 3) == 0.999)
+fp = N[(N.plan == 'A') & N.model.isin(['q4', 'qp4', 's4', 'tr4', 'cl4', 'id4'])].fp_rate
+claim('abstract, conclusion', 'all slot models marked a lesion on about three quarters of normal images', f'{fp.min():.3f} to {fp.max():.3f}', 'between 0.70 and 0.80', fp.between(0.70, 0.80).all())
+qp = S[(S.plan == 'A') & (S.model == 'qp4')].change_block.mean()
+claim('conclusion', 'circuit without entangling gates barely trained', f'relative change {qp:.4f}', '< 0.01', qp < 0.01)
+eq_qp = E[(E.dataset == 'busi') & (E.contrast == 'q4 - qp4_k100')].iloc[0]
+claim('conclusion', 'with equal factors the effect of the entangling gates was inconclusive', eq_qp.verdict, 'inconclusive', eq_qp.verdict == 'inconclusive')
+T = pd.DataFrame(rows)
+T.to_csv(R + 'rev7/claim_table.csv', index=False)
+pd.set_option('display.width', 250, 'display.max_colwidth', 90)
+print(T.to_string(index=False))
+assert T.holds.all(), 'a claim does not hold'
+print('ALL CLAIMS HOLD')
