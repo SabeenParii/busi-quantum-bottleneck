@@ -43,7 +43,7 @@ EK = pd.read_csv(R + 'equal_k_levels.csv'); q = EK[EK.model == 'q8_k100'].iloc[0
 claim('abstract, results, conclusion', 'Fourier features reproduced a trained eight-qubit circuit (Q8, k=100): R2 0.999 (0.9988)', f'{q.r2:.4f}, change {q.change_block:.3f}',
       'R2 rounds to 0.999 and 0.9988; block moved (change > 0.05)', round(q.r2, 3) == 0.999 and round(q.r2, 4) == 0.9988 and q.change_block > 0.05)
 r2 = S[S.model == 'q8'].surrogate_r2; r2p = S[S.model == 'qp8'].surrogate_r2
-claim('abstract, conclusion', 'Fourier features reproduced 8-qubit circuits: mean R2 at least 0.998; 0.999 for Q8 and 0.998 for Qp8', f'{r2.mean():.4f}, {r2p.mean():.4f}',
+claim('results', 'Fourier features reproduced 8-qubit circuits: mean R2 at least 0.998; 0.999 for Q8 and 0.998 for Qp8', f'{r2.mean():.4f}, {r2p.mean():.4f}',
       'both round to >= 0.998; Q8 to 0.999, Qp8 to 0.998', round(r2.mean(), 3) == 0.999 and round(r2p.mean(), 3) == 0.998)
 fp = N[(N.plan == 'A') & N.model.isin(['q4', 'qp4', 's4', 'tr4', 'cl4', 'id4'])].fp_rate
 claim('abstract, conclusion', 'all slot models marked a lesion on about three quarters of normal images', f'{fp.min():.3f} to {fp.max():.3f}', 'between 0.70 and 0.80', fp.between(0.70, 0.80).all())
