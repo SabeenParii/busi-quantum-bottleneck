@@ -1,10 +1,10 @@
 # busi-quantum-bottleneck
 
-Protocol, code and results for the study **"Does a quantum bottleneck help breast ultrasound lesion segmentation? A prespecified comparison with classical layers at the same position in the network"** (S. Parii, A. Tujammal, A. Iqbal, R. Ashraf, F. Aadil; submitted to *Artificial Intelligence in Medicine*).
+Protocol, code and results for the study **"Does a Quantum Bottleneck Help Breast Ultrasound Segmentation? A Prespecified Comparison With Classical Layers in a Low-Information U-Net Slot"** (S. Parii, A. Tujammal, A. Iqbal, R. Ashraf, F. Aadil).
 
 A simulated circuit with four qubits in the bottleneck slot of a U-Net is compared, in the same slot and from the same initial weights, with five controls: the same circuit without CNOT gates (Qp), a layer that spans the full Fourier series of the circuit (S), a trigonometric layer (Tr), a dense layer (Cl) and an identity mapping (Id). The analysis plan was fixed before the first main run (`protocols/PROTOCOL_busi_prespecified.txt`); later deviations and analyses outside the protocol are listed in `protocols/ADDENDUM_2026-11-27.txt` and `protocols/ADDENDUM_2026-11-28.txt`; the second addendum fixed the analysis of the runs of notebook 08 before they started.
 
-Archived on Zenodo (all versions): https://doi.org/10.5281/zenodo.24536630; version 1.0.0: https://doi.org/10.5281/zenodo.24536631
+Archived on Zenodo (all versions): https://doi.org/10.5281/zenodo.24536630; version 1.0.0: https://doi.org/10.5281/zenodo.24536631; version 1.3.0: https://doi.org/10.5281/zenodo.24726681
 
 No image data are stored in this repository. BUSI, BUS-BRA and BrEaST are downloaded from their original sources (protocol, Section 2; manuscript, Data availability).
 
