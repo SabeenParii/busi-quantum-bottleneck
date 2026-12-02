@@ -1,0 +1,23 @@
+Third addendum to PROTOCOL_busi_prespecified.txt (written 2 December 2026, before any run of notebook 09)
+---------------------------------------------------------------------------------------------------------------
+This addendum fixes the analysis of the runs of notebook 09 before the first of them starts. Its commit time and the
+time of the first run (summary.json of the earliest run in runs_frozen) show the order. The runs are added after the
+protocol and are labelled "exploratory, analysis fixed before the runs" in the article.
+
+I. Frozen blocks (part 1 of notebook 09)
+   Models: fq4 is Q4 with its circuit angles frozen at their initial values, and fcl4 is Cl4 with its dense weights
+   frozen at their initial values. Only the block is frozen; all other layers train as in the main runs. Plan A,
+   25 runs each, same folds, seeds, initial weights, settings and code as the main runs. The initial block weights
+   equal those of the trained Q4 and Cl4 runs of the same seed, so each frozen run differs from its trained run only
+   in whether the block learns. k is not applicable.
+   Family FR, on each of BUSI, BUS-BRA and BrEaST: Q4 against fq4, Cl4 against fcl4, fq4 against Id4 and fcl4
+   against Id4. Q4, Cl4 and Id4 are the main plan A runs at their selected factors. Same crossed bootstrap
+   (B = 10,000), clusters and Holm correction as Section 7; random numbers from SeedSequence(2031), one generator per
+   family in the order BUSI, BUS-BRA, BrEaST. A contrast is a difference if the Holm p value is below 0.05. Reported:
+   the mean Dice of fq4 and fcl4, each difference with its 95% interval and Holm p value, and the code-replacement
+   drop of fq4 and fcl4. No equivalence verdict is given for this family. No claim of the protocol depends on it.
+
+J. Entanglement at initialization (part 2 of notebook 09, no training)
+   For Q4 (plan A) and Q8 (plan B), every seed and fold: the model with the shared initial weights of that seed,
+   before any training, evaluated on the test images of that fold. Reported: the mean Meyer-Wallach value over images
+   and runs, beside the value of the trained runs (summaries.csv, entanglement_mw).
