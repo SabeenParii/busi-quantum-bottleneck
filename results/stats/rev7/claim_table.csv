@@ -4,7 +4,7 @@ where,claim,value,criterion,holds
 abstract,circuit Dice 0.665 on BUSI,0.665,rounds to 0.665,True
 "abstract, conclusion",differed from four trainable controls by at most 0.011,0.0114,max |diff| rounds to <= 0.011,True
 "abstract, conclusion",no H1 difference significant after Holm,min Holm p 0.375,all >= 0.05,True
-"abstract, conclusion",equivalence within 0.02 for three controls only without adjustment,3 unadjusted; adjusted equivalent 0,3 unadjusted,True
+"results, conclusion",equivalence within 0.02 for three controls only under the unadjusted protocol rule,3 unadjusted; adjusted equivalent 0,3 unadjusted,True
 "abstract, contributions","no prespecified contrast favored the circuit over a trainable control externally, at 2 or 8 qubits or with less data","external H1 0, H3 vs Cl 0, H4 0",all zero,True
 results,equal factor: circuit exceeded Tr on BrEaST by 0.036,"0.0363, Holm 0.0056",rounds to 0.036 and Holm < 0.05,True
 abstract,reselected factors: no contrast significant,min Holm p 0.089,all >= 0.05,True
@@ -15,3 +15,5 @@ conclusion,circuit without entangling gates barely trained,relative change 0.001
 conclusion,with equal factors the effect of the entangling gates was inconclusive,inconclusive,inconclusive,True
 "abstract, discussion",removing the whole code cost about 0.05 Dice internally,"-0.0505, Holm 0.0000","Z4 - Q4 on BUSI between -0.055 and -0.045, significant",True
 "abstract, discussion, conclusion",removing three quarters of the code went undetected (no graded slot significantly below Id4),0 of 9,zero,True
+"abstract, results, conclusion",after adjustment the data excluded H1 differences larger than about 0.03 Dice (BUSI),largest adjusted limit 0.0311; adjusted equivalent 0,largest |adjusted limit| between 0.025 and 0.035; none equivalent after adjustment,True
+results,"with lesion and normal images together, Q4 and Tr4 scored significantly lower than No-slot (0.029, 0.033)","tr4 - full: -0.0330, Holm 0.015; q4 - full: -0.0291, Holm 0.034","both negative, Holm < 0.05, round to 0.029 and 0.033",True

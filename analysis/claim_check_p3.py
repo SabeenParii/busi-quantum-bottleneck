@@ -26,7 +26,7 @@ claim('abstract, conclusion', 'no H1 difference significant after Holm', f'min H
 eq = ((f1.ci90_lo > -0.02) & (f1.ci90_hi < 0.02)).sum()
 adj = pd.read_csv(R + 'post_hoc/f1_adjusted_equivalence.csv')
 adj = adj[adj.dataset == 'busi']
-claim('abstract, conclusion', 'equivalence within 0.02 for three controls only without adjustment', f'{eq} unadjusted; adjusted equivalent {int(adj.filter(like="equiv_adj").any(axis=1).sum()) if adj.filter(like="equiv_adj").shape[1] else "n/a"}',
+claim('results, conclusion', 'equivalence within 0.02 for three controls only under the unadjusted protocol rule', f'{eq} unadjusted; adjusted equivalent {int(adj.filter(like="equiv_adj").any(axis=1).sum()) if adj.filter(like="equiv_adj").shape[1] else "n/a"}',
       '3 unadjusted', eq == 3)
 ext_f = C[C.dataset.isin(['busbra', 'breast']) & C.family.str.startswith('F1')]
 f3 = C[C.family.str.startswith('F3') & C.contrast.str.contains('cl4')]
@@ -56,6 +56,12 @@ claim('abstract, discussion', 'removing the whole code cost about 0.05 Dice inte
 G = F[(F.family == 'PC2') & F.contrast.str.contains('m')]
 lower = ((G.p_holm < 0.05) & (G['diff'] > 0)).sum()
 claim('abstract, discussion, conclusion', 'removing three quarters of the code went undetected (no graded slot significantly below Id4)', f'{lower} of {len(G)}', 'zero', lower == 0)
+lim = max(adj.ci_adj_lo.abs().max(), adj.ci_adj_hi.abs().max())
+claim('abstract, results, conclusion', 'after adjustment the data excluded H1 differences larger than about 0.03 Dice (BUSI)', f'largest adjusted limit {lim:.4f}; adjusted equivalent {int(adj.equiv_tost_holm.sum())}',
+      'largest |adjusted limit| between 0.025 and 0.035; none equivalent after adjustment', 0.025 <= lim <= 0.035 and adj.equiv_tost_holm.sum() == 0)
+G2 = pd.read_csv(R + 'rev3/rev3_existing.csv'); G2 = G2[(G2.family == 'G2') & G2.contrast.isin(['q4 - full', 'tr4 - full'])]
+claim('results', 'with lesion and normal images together, Q4 and Tr4 scored significantly lower than No-slot (0.029, 0.033)', '; '.join(f'{c}: {d:.4f}, Holm {p:.3f}' for c, d, p in zip(G2.contrast, G2['diff'], G2.p_holm)),
+      'both negative, Holm < 0.05, round to 0.029 and 0.033', len(G2) == 2 and (G2['diff'] < 0).all() and (G2.p_holm < 0.05).all() and sorted(round(-x, 3) for x in G2['diff']) == [0.029, 0.033])
 T = pd.DataFrame(rows)
 T.to_csv(R + 'rev7/claim_table.csv', index=False)
 pd.set_option('display.width', 250, 'display.max_colwidth', 90)
