@@ -1,7 +1,10 @@
 """Claim table of the manuscript: every numerical claim of the abstract, contributions and conclusion with its number and the
 criterion it must meet. Writes results/stats/rev7/claim_table.csv and stops if a claim does not hold.
 Usage: python analysis/claim_check_p3.py"""
+import os
+import sys
 import pandas as pd
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
 
 R = 'results/stats/'
 C = pd.read_csv(R + 'contrasts.csv'); L = pd.read_csv(R + 'model_levels.csv')
@@ -78,6 +81,18 @@ EQ = pd.read_csv(R + 'equal_k_contrasts.csv'); q8 = EQ[EQ.contrast == 'q8_k100 -
 claim('results', 'Q8 at k=100 scored 0.021 below barely trained Q8 (-0.037 to -0.003), Holm p 0.077', f"{q8['diff']:.4f} ({q8.ci95_lo:.4f} to {q8.ci95_hi:.4f}), Holm {q8.p_holm:.4f}; Q8 change {S[(S.model == 'q8') & (S.plan == 'B')].change_block.mean():.4f}",
       'rounded as stated, not significant, Q8 change < 0.01', round(q8['diff'], 3) == -0.021 and round(q8.ci95_lo, 3) == -0.037 and round(q8.ci95_hi, 3) == -0.003 and round(q8.p_holm, 3) == 0.077 and q8.p_holm >= 0.05
       and S[(S.model == 'q8') & (S.plan == 'B')].change_block.mean() < 0.01)
+pz = F[(F.family == 'PC2') & (F.dataset == 'busi') & (F.contrast == 'id4 - z4')].iloc[0]
+claim('abstract, discussion', 'zeroing the code cost 0.038 Dice against the identity slot (BUSI)', f'{pz["diff"]:.4f}, Holm {pz.p_holm:.4f}', 'rounds to 0.038, Holm < 0.05',
+      round(pz['diff'], 3) == 0.038 and pz.p_holm < 0.05)
+slot = L[(L.plan == 'A') & L.model.isin(['q4', 'qp4', 's4', 'tr4', 'cl4', 'id4'])]
+nos = L[(L.plan == 'A') & (L.model == 'full')].set_index('dataset').dice
+low = min((slot[slot.dataset == d].dice - nos[d]).min() for d in ('busi', 'busbra', 'breast'))
+claim('abstract', 'on lesion images, all slot models scored higher than No-slot (mean Dice, three datasets)', f'smallest margin {low:.4f}', '> 0 on every dataset', low > 0)
+FO = pd.read_csv(R + 'post_hoc/f1_without_fold1.csv')
+from analysis import holm as _holm  # noqa: E402
+claim('methods, results', 'without the test images of fold model 1, no H1 contrast significant after Holm; same three protocol-rule equivalences',
+      f'min Holm p {min(_holm(FO.p.values)):.3f}; equivalent {int(((FO.ci90_lo > -0.02) & (FO.ci90_hi < 0.02)).sum())}', 'all >= 0.05; 3',
+      min(_holm(FO.p.values)) >= 0.05 and ((FO.ci90_lo > -0.02) & (FO.ci90_hi < 0.02)).sum() == 3)
 T = pd.DataFrame(rows)
 T.to_csv(R + 'rev7/claim_table.csv', index=False)
 pd.set_option('display.width', 250, 'display.max_colwidth', 90)
