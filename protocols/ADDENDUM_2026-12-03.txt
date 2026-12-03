@@ -1,0 +1,38 @@
+Fourth addendum to PROTOCOL_busi_prespecified.txt (written 3 December 2026, before any run of notebook 10)
+---------------------------------------------------------------------------------------------------------------
+This addendum fixes the runs and the analysis of notebook 10 before the first of them starts. Its commit time and the
+time of the first run (summary.json of the earliest run in runs_noskip) show the order. The runs are added after the
+protocol and are labelled "exploratory, analysis fixed before the runs" in the article.
+
+Question. In the main host, the zero slot cost about 0.04 Dice against the identity slot, and keeping one of the four
+code values went undetected. Does a host in which the decoder relies more on the slot detect differences between
+blocks, and a partial loss of the code?
+
+K. Host without the deepest skip connection
+   Network: the slot network of the protocol (Section 3), except that the decoder level at 32 x 32 receives only the
+   upsampled slot output; the skip connection from the fourth encoder level (256 filters) is removed. The three
+   shallower skip connections are unchanged. All other settings, the folds, the data, the augmentation and the code
+   path are those of plan A. Initial weights are shared between all models of one seed, as in the main runs; they
+   are built for this host and therefore differ from those of the main runs.
+   Models (n = 4): q4 (k = 100), qp4 (k = 100), cl4 (k = 100), id4, z4 (the code is replaced by zeros) and mc4 (the
+   first of the four code values is kept, the other three are set to zero). The factors are those of plan A for q4
+   and cl4, and the common factor of notebook 05 for qp4, so that q4 and qp4 are trained in the same way. No factor
+   is selected again.
+   Seeds 0 and 1, five folds: 60 runs. Each run is tested on BUSI, BUS-BRA, BrEaST and the BUSI normal images, and the
+   code-replacement audit is run, as in plan A.
+
+   Family NS, on each of BUSI, BUS-BRA and BrEaST (six contrasts): q4 - qp4, q4 - cl4, q4 - id4, cl4 - id4,
+   z4 - id4 and mc4 - id4. Same crossed bootstrap (B = 10,000), clusters and Holm correction as Section 7, over the
+   two seeds; random numbers from SeedSequence(2051), one generator per family in the order BUSI, BUS-BRA, BrEaST.
+   A contrast is a difference if the Holm p value is below 0.05. No equivalence verdict is given for this family,
+   because two seeds do not estimate the variation between seeds.
+
+   Reading rules, fixed now:
+   (a) The host is called informative if z4 scores below id4 on BUSI with Holm p < 0.05 and by at least 0.10 Dice,
+       which is more than twice the drop of the main host (0.038).
+   (b) The host detects a partial loss of the code if mc4 scores below id4 on BUSI with Holm p < 0.05.
+   (c) Only if (a) holds are the block contrasts (q4 - qp4, q4 - cl4, q4 - id4, cl4 - id4) read as tests of the
+       blocks. If (a) does not hold, they are reported as uninformative, whatever their p values.
+   Also reported: the mean Dice of every model on each dataset, the share of normal images with any predicted lesion
+   pixel, the code-replacement drops, the relative change of the block weights and the run time.
+   No claim of the protocol depends on this family, and no result of the main runs is changed by it.
