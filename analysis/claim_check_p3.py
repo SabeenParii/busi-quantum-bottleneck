@@ -62,6 +62,14 @@ claim('abstract, results, conclusion', 'after adjustment the data excluded H1 di
 G2 = pd.read_csv(R + 'rev3/rev3_existing.csv'); G2 = G2[(G2.family == 'G2') & G2.contrast.isin(['q4 - full', 'tr4 - full'])]
 claim('results', 'with lesion and normal images together, Q4 and Tr4 scored significantly lower than No-slot (0.029, 0.033)', '; '.join(f'{c}: {d:.4f}, Holm {p:.3f}' for c, d, p in zip(G2.contrast, G2['diff'], G2.p_holm)),
       'both negative, Holm < 0.05, round to 0.029 and 0.033', len(G2) == 2 and (G2['diff'] < 0).all() and (G2.p_holm < 0.05).all() and sorted(round(-x, 3) for x in G2['diff']) == [0.029, 0.033])
+FZ = pd.read_csv(R + 'frozen/frozen_contrasts.csv'); FL = pd.read_csv(R + 'frozen/frozen_levels.csv', index_col=0)
+claim('results, conclusion', 'design could not separate trained from frozen blocks: all twelve frozen contrasts inconclusive (Holm)', f'{len(FZ)} contrasts, min Holm p {FZ.p_holm.min():.3f}',
+      '12 contrasts, all Holm >= 0.05', len(FZ) == 12 and (FZ.p_holm >= 0.05).all())
+claim('results', 'frozen blocks did not move; 25 runs each', f"change fq4 {FL.loc['fq4'].change_block:.1e}, fcl4 {FL.loc['fcl4'].change_block:.1e}; runs {int(FL.loc['fq4'].runs)}, {int(FL.loc['fcl4'].runs)}",
+      'change < 1e-6, 25 runs', FL.loc[['fq4', 'fcl4']].change_block.abs().max() < 1e-6 and (FL.loc[['fq4', 'fcl4']].runs == 25).all())
+EM = pd.read_csv(R + 'frozen/entanglement_init_summary.csv', index_col=0)
+claim('results', 'entanglement at initialization above trained mean: Q4 0.866 vs 0.764, Q8 0.934 vs 0.914', '; '.join(f"{m} {r['mean']:.4f} vs {r.trained_mean:.4f}" for m, r in EM.iterrows()),
+      'init mean > trained mean; rounded values match', (EM['mean'] > EM.trained_mean).all() and [round(x, 3) for x in EM['mean']] == [0.866, 0.934] and [round(x, 3) for x in EM.trained_mean] == [0.764, 0.914])
 T = pd.DataFrame(rows)
 T.to_csv(R + 'rev7/claim_table.csv', index=False)
 pd.set_option('display.width', 250, 'display.max_colwidth', 90)

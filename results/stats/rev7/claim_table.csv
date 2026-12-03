@@ -17,3 +17,6 @@ conclusion,with equal factors the effect of the entangling gates was inconclusiv
 "abstract, discussion, conclusion",removing three quarters of the code went undetected (no graded slot significantly below Id4),0 of 9,zero,True
 "abstract, results, conclusion",after adjustment the data excluded H1 differences larger than about 0.03 Dice (BUSI),largest adjusted limit 0.0311; adjusted equivalent 0,largest |adjusted limit| between 0.025 and 0.035; none equivalent after adjustment,True
 results,"with lesion and normal images together, Q4 and Tr4 scored significantly lower than No-slot (0.029, 0.033)","tr4 - full: -0.0330, Holm 0.015; q4 - full: -0.0291, Holm 0.034","both negative, Holm < 0.05, round to 0.029 and 0.033",True
+"results, conclusion",design could not separate trained from frozen blocks: all twelve frozen contrasts inconclusive (Holm),"12 contrasts, min Holm p 0.108","12 contrasts, all Holm >= 0.05",True
+results,frozen blocks did not move; 25 runs each,"change fq4 0.0e+00, fcl4 0.0e+00; runs 25, 25","change < 1e-6, 25 runs",True
+results,"entanglement at initialization above trained mean: Q4 0.866 vs 0.764, Q8 0.934 vs 0.914",q4 0.8658 vs 0.7638; q8 0.9335 vs 0.9137,init mean > trained mean; rounded values match,True
