@@ -70,6 +70,10 @@ claim('results', 'frozen blocks did not move; 25 runs each', f"change fq4 {FL.lo
 EM = pd.read_csv(R + 'frozen/entanglement_init_summary.csv', index_col=0)
 claim('results', 'entanglement at initialization above trained mean: Q4 0.866 vs 0.764, Q8 0.934 vs 0.914', '; '.join(f"{m} {r['mean']:.4f} vs {r.trained_mean:.4f}" for m, r in EM.iterrows()),
       'init mean > trained mean; rounded values match', (EM['mean'] > EM.trained_mean).all() and [round(x, 3) for x in EM['mean']] == [0.866, 0.934] and [round(x, 3) for x in EM.trained_mean] == [0.764, 0.914])
+claim('results', 'code replacement: fQ4, fCl4 0.063, 0.074 (mean code) and 0.093, 0.115 (other code); Q4, Cl4 0.065, 0.057 and 0.101, 0.097',
+      str(FL.loc[['fq4', 'fcl4', 'q4', 'cl4'], ['drop_const', 'drop_swap']].round(4).values.tolist()), 'rounded to three decimals',
+      [round(x, 3) for x in FL.loc[['fq4', 'fcl4', 'q4', 'cl4'], 'drop_const']] == [0.063, 0.074, 0.065, 0.057]
+      and [round(x, 3) for x in FL.loc[['fq4', 'fcl4', 'q4', 'cl4'], 'drop_swap']] == [0.093, 0.115, 0.101, 0.097])
 T = pd.DataFrame(rows)
 T.to_csv(R + 'rev7/claim_table.csv', index=False)
 pd.set_option('display.width', 250, 'display.max_colwidth', 90)
