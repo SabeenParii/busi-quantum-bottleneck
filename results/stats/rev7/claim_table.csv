@@ -21,3 +21,4 @@ results,"with lesion and normal images together, Q4 and Tr4 scored significantly
 results,frozen blocks did not move; 25 runs each,"change fq4 0.0e+00, fcl4 0.0e+00; runs 25, 25","change < 1e-6, 25 runs",True
 results,"entanglement at initialization above trained mean: Q4 0.866 vs 0.764, Q8 0.934 vs 0.914",q4 0.8658 vs 0.7638; q8 0.9335 vs 0.9137,init mean > trained mean; rounded values match,True
 results,"code replacement: fQ4, fCl4 0.063, 0.074 (mean code) and 0.093, 0.115 (other code); Q4, Cl4 0.065, 0.057 and 0.101, 0.097","[[0.0632, 0.0926], [0.0744, 0.1149], [0.0652, 0.101], [0.0567, 0.0974]]",rounded to three decimals,True
+results,"Q8 at k=100 scored 0.021 below barely trained Q8 (-0.037 to -0.003), Holm p 0.077","-0.0207 (-0.0367 to -0.0027), Holm 0.0768; Q8 change 0.0023","rounded as stated, not significant, Q8 change < 0.01",True

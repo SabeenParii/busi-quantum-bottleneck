@@ -74,6 +74,10 @@ claim('results', 'code replacement: fQ4, fCl4 0.063, 0.074 (mean code) and 0.093
       str(FL.loc[['fq4', 'fcl4', 'q4', 'cl4'], ['drop_const', 'drop_swap']].round(4).values.tolist()), 'rounded to three decimals',
       [round(x, 3) for x in FL.loc[['fq4', 'fcl4', 'q4', 'cl4'], 'drop_const']] == [0.063, 0.074, 0.065, 0.057]
       and [round(x, 3) for x in FL.loc[['fq4', 'fcl4', 'q4', 'cl4'], 'drop_swap']] == [0.093, 0.115, 0.101, 0.097])
+EQ = pd.read_csv(R + 'equal_k_contrasts.csv'); q8 = EQ[EQ.contrast == 'q8_k100 - q8'].iloc[0]
+claim('results', 'Q8 at k=100 scored 0.021 below barely trained Q8 (-0.037 to -0.003), Holm p 0.077', f"{q8['diff']:.4f} ({q8.ci95_lo:.4f} to {q8.ci95_hi:.4f}), Holm {q8.p_holm:.4f}; Q8 change {S[(S.model == 'q8') & (S.plan == 'B')].change_block.mean():.4f}",
+      'rounded as stated, not significant, Q8 change < 0.01', round(q8['diff'], 3) == -0.021 and round(q8.ci95_lo, 3) == -0.037 and round(q8.ci95_hi, 3) == -0.003 and round(q8.p_holm, 3) == 0.077 and q8.p_holm >= 0.05
+      and S[(S.model == 'q8') & (S.plan == 'B')].change_block.mean() < 0.01)
 T = pd.DataFrame(rows)
 T.to_csv(R + 'rev7/claim_table.csv', index=False)
 pd.set_option('display.width', 250, 'display.max_colwidth', 90)
