@@ -103,6 +103,26 @@ claim('results, discussion', 'host without deepest skip: Z4-Id4 on BUSI -0.003 (
       and round(g('breast', 'z4 - id4')['diff'], 3) == -0.038 and g('breast', 'z4 - id4').verdict == 'lower'
       and all(g(d, 'mc4 - id4').verdict == 'inconclusive' for d in ('busi', 'busbra', 'breast'))
       and (round(NL.dice_busi.min(), 3), round(NL.dice_busi.max(), 3)) == (0.550, 0.580))
+D = 'results/stats/review_d1/'
+DL = pd.read_csv(D + 'h2_detected_aggregate_levels.csv'); DC = pd.read_csv(D + 'h2_aggregate_contrasts.csv')
+MS = pd.read_csv(D + 'margin_sensitivity.csv'); LO = pd.read_csv(D + 'f1_loso.csv'); BC = pd.read_csv(D + 'f1_by_class.csv')
+dl = lambda m: DL[(DL.dataset == 'busi') & (DL.model == m)].iloc[0]
+claim('abstract, results', 'four-value slot missed fewer lesions than No-slot (BUSI detection)', f"{dl('q4').detected:.3f}, {dl('tr4').detected:.3f} vs {dl('full').detected:.3f}", 'slot > No-slot', min(dl('q4').detected, dl('tr4').detected) > dl('full').detected)
+claim('results', 'Dice over detected lesions: No-slot 0.682, Tr4 0.673, Q4 0.678', f"{dl('full').dice_detected:.4f}, {dl('tr4').dice_detected:.4f}, {dl('q4').dice_detected:.4f}", 'rounds as stated',
+      (round(dl('full').dice_detected, 3), round(dl('tr4').dice_detected, 3), round(dl('q4').dice_detected, 3)) == (0.682, 0.673, 0.678))
+ac = lambda c: DC[(DC.dataset == 'busi') & (DC.contrast == c)].iloc[0]
+claim('results', 'aggregate Dice gains over No-slot 0.025 (Tr4) and 0.028 (Q4), Holm p 0.028 and 0.037', f"{ac('tr4 - full')['diff']:.4f} p {ac('tr4 - full').p_holm:.4f}; {ac('q4 - full')['diff']:.4f} p {ac('q4 - full').p_holm:.4f}", 'rounds as stated',
+      (round(ac('tr4 - full')['diff'], 3), round(ac('q4 - full')['diff'], 3), round(ac('tr4 - full').p_holm, 3), round(ac('q4 - full').p_holm, 3)) == (0.025, 0.028, 0.028, 0.037))
+fp = N[N.model.isin(['q4', 'tr4']) & (N.plan == 'A')] if 'plan' in N.columns else None
+m1 = MS[(MS.margin == 0.01) & (MS.family == 'F1')]; m3 = MS[(MS.margin == 0.03)]
+v = lambda d: d.verdict.str.contains('difference|non-inferior')
+base = MS[MS.margin == 0.02].set_index(['family', 'contrast']).verdict
+key = lambda t: (('higher' in t), ('lower' in t), ('non-inferior' in t))
+chg = sum(key(r.verdict) != key(base[(r.family, r.contrast)]) for _, r in MS.iterrows())
+claim('results', 'margin 0.01: no H1 equivalence on BUSI; margins 0.01/0.03 change no test of difference or noninferiority', f"BUSI H1 equivalent at 0.01: {int(m1.verdict.str.contains('equivalent').sum())}; changed non-equivalence verdicts: {chg}", '0; 0',
+      m1.verdict.str.contains('equivalent').sum() == 0 and chg == 0)
+dev = max(abs(LO.loso_min - LO['diff']).max(), abs(LO.loso_max - LO['diff']).max())
+claim('results', 'leaving out one seed moved each H1 estimate by at most 0.007; no H1 contrast significant within benign or malignant', f'max shift {dev:.4f}; min Holm p by class {BC.p_holm.min():.3f}', '<= 0.007; >= 0.05', round(dev, 3) <= 0.007 and BC.p_holm.min() >= 0.05)
 T = pd.DataFrame(rows)
 T.to_csv(R + 'rev7/claim_table.csv', index=False)
 pd.set_option('display.width', 250, 'display.max_colwidth', 90)

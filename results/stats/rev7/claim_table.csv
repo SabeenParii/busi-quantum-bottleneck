@@ -26,3 +26,8 @@ results,"Q8 at k=100 scored 0.021 below barely trained Q8 (-0.037 to -0.003), Ho
 abstract,"on lesion images, all slot models scored higher than No-slot (mean Dice, three datasets)",smallest margin 0.0212,> 0 on every dataset,True
 "methods, results","without the test images of fold model 1, no H1 contrast significant after Holm; same three protocol-rule equivalences",min Holm p 0.170; equivalent 3,all >= 0.05; 3,True
 "results, discussion","host without deepest skip: Z4-Id4 on BUSI -0.003 (-0.028 to 0.021), not informative; BUS-BRA -0.060 and BrEaST -0.038 lower; Mc4 undetected everywhere; BUSI Dice 0.550-0.580","-0.0032 (-0.0282, 0.0211); -0.0599; -0.0384",rounds as stated,True
+"abstract, results",four-value slot missed fewer lesions than No-slot (BUSI detection),"0.980, 0.983 vs 0.925",slot > No-slot,True
+results,"Dice over detected lesions: No-slot 0.682, Tr4 0.673, Q4 0.678","0.6821, 0.6732, 0.6784",rounds as stated,True
+results,"aggregate Dice gains over No-slot 0.025 (Tr4) and 0.028 (Q4), Holm p 0.028 and 0.037",0.0250 p 0.0276; 0.0285 p 0.0368,rounds as stated,True
+results,margin 0.01: no H1 equivalence on BUSI; margins 0.01/0.03 change no test of difference or noninferiority,BUSI H1 equivalent at 0.01: 0; changed non-equivalence verdicts: 0,0; 0,True
+results,leaving out one seed moved each H1 estimate by at most 0.007; no H1 contrast significant within benign or malignant,max shift 0.0065; min Holm p by class 0.618,<= 0.007; >= 0.05,True
