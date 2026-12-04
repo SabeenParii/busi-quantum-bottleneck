@@ -25,3 +25,4 @@ results,"Q8 at k=100 scored 0.021 below barely trained Q8 (-0.037 to -0.003), Ho
 "abstract, discussion",zeroing the code cost 0.038 Dice against the identity slot (BUSI),"0.0378, Holm 0.0072","rounds to 0.038, Holm < 0.05",True
 abstract,"on lesion images, all slot models scored higher than No-slot (mean Dice, three datasets)",smallest margin 0.0212,> 0 on every dataset,True
 "methods, results","without the test images of fold model 1, no H1 contrast significant after Holm; same three protocol-rule equivalences",min Holm p 0.170; equivalent 3,all >= 0.05; 3,True
+"results, discussion","host without deepest skip: Z4-Id4 on BUSI -0.003 (-0.028 to 0.021), not informative; BUS-BRA -0.060 and BrEaST -0.038 lower; Mc4 undetected everywhere; BUSI Dice 0.550-0.580","-0.0032 (-0.0282, 0.0211); -0.0599; -0.0384",rounds as stated,True

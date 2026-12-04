@@ -93,6 +93,16 @@ from analysis import holm as _holm  # noqa: E402
 claim('methods, results', 'without the test images of fold model 1, no H1 contrast significant after Holm; same three protocol-rule equivalences',
       f'min Holm p {min(_holm(FO.p.values)):.3f}; equivalent {int(((FO.ci90_lo > -0.02) & (FO.ci90_hi < 0.02)).sum())}', 'all >= 0.05; 3',
       min(_holm(FO.p.values)) >= 0.05 and ((FO.ci90_lo > -0.02) & (FO.ci90_hi < 0.02)).sum() == 3)
+NS = pd.read_csv(R + 'noskip/noskip_contrasts.csv'); NL = pd.read_csv(R + 'noskip/noskip_levels.csv')
+g = lambda d, c: NS[(NS.dataset == d) & (NS.contrast == c)].iloc[0]
+z = g('busi', 'z4 - id4')
+claim('results, discussion', 'host without deepest skip: Z4-Id4 on BUSI -0.003 (-0.028 to 0.021), not informative; BUS-BRA -0.060 and BrEaST -0.038 lower; Mc4 undetected everywhere; BUSI Dice 0.550-0.580',
+      f"{z['diff']:.4f} ({z.ci95_lo:.4f}, {z.ci95_hi:.4f}); {g('busbra','z4 - id4')['diff']:.4f}; {g('breast','z4 - id4')['diff']:.4f}", 'rounds as stated',
+      (round(z['diff'], 3), round(z.ci95_lo, 3), round(z.ci95_hi, 3)) == (-0.003, -0.028, 0.021) and z.verdict == 'inconclusive'
+      and round(g('busbra', 'z4 - id4')['diff'], 3) == -0.060 and g('busbra', 'z4 - id4').verdict == 'lower'
+      and round(g('breast', 'z4 - id4')['diff'], 3) == -0.038 and g('breast', 'z4 - id4').verdict == 'lower'
+      and all(g(d, 'mc4 - id4').verdict == 'inconclusive' for d in ('busi', 'busbra', 'breast'))
+      and (round(NL.dice_busi.min(), 3), round(NL.dice_busi.max(), 3)) == (0.550, 0.580))
 T = pd.DataFrame(rows)
 T.to_csv(R + 'rev7/claim_table.csv', index=False)
 pd.set_option('display.width', 250, 'display.max_colwidth', 90)

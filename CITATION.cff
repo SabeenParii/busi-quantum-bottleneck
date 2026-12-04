@@ -7,8 +7,8 @@ authors:
     email: sabeenparii@gmail.com
     orcid: "https://orcid.org/0000-0002-2272-6115"
     affiliation: "Wuhan University of Technology"
-version: "1.4.1"
-date-released: 2026-12-03
+version: "1.5.0"
+date-released: 2026-12-05
 doi: 10.5281/zenodo.24536630
 license: MIT
 repository-code: "https://github.com/SabeenParii/busi-quantum-bottleneck"
